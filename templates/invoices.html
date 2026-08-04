@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Invoices — QuickBill{% endblock %}
+{% block content %}
+<div class="section-row">
+  <div class="page-head" style="margin-bottom:0;">
+    <h1>Invoices</h1>
+    <p>Every invoice you've created.</p>
+  </div>
+  <a href="{{ url_for('invoice_new') }}" class="btn btn-primary">+ New Invoice</a>
+</div>
+
+<div class="card">
+  {% if invoices %}
+  <table class="data-table">
+    <thead><tr><th>Invoice</th><th>Customer</th><th>Issue Date</th><th>Amount</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+      {% for inv in invoices %}
+      <tr>
+        <td>{{ inv.invoice_number }}</td>
+        <td>{{ inv.customer.name }}</td>
+        <td>{{ inv.issue_date.strftime('%d %b %Y') if inv.issue_date else '—' }}</td>
+        <td>{{ current_user.currency_symbol }} {{ inv.total|money }}</td>
+        <td><span class="badge badge-{{ inv.status }}">{{ inv.status }}</span></td>
+        <td><a href="{{ url_for('invoice_view', invoice_id=inv.id) }}">View →</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty-state">
+    <p>No invoices yet.</p>
+    <a href="{{ url_for('invoice_new') }}" class="btn btn-primary">Create your first invoice</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}New Invoice — QuickBill{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>New Invoice</h1>
+  <p>The invoice number is assigned automatically.</p>
+</div>
+
+<div class="card form-card">
+  <form method="POST">
+    <div class="form-row">
+      <div class="form-field">
+        <label>Customer</label>
+        <select name="customer_id" required>
+          <option value="">Select a customer…</option>
+          {% for c in customers %}
+          <option value="{{ c.id }}">{{ c.name }}{% if c.email %} ({{ c.email }}){% endif %}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-field">
+        <label>Due Date</label>
+        <input type="date" name="due_date">
+      </div>
+    </div>
+
+    <label class="items-label">Line Items</label>
+    <div id="itemsWrap">
+      <div class="item-row">
+        <input type="text" name="item_description" placeholder="Description" required>
+        <input type="number" name="item_quantity" placeholder="Qty" value="1" min="0" step="0.01">
+        <input type="number" name="item_price" placeholder="Unit Price" value="0" min="0" step="0.01">
+      </div>
+    </div>
+    <button type="button" id="addItemBtn" class="btn btn-ghost btn-small">+ Add Line Item</button>
+
+    <div class="form-row" style="margin-top:20px;">
+      <div class="form-field">
+        <label>Tax %</label>
+        <input type="number" name="tax_percent" value="0" min="0" max="100" step="0.01">
+      </div>
+    </div>
+    <div class="form-field">
+      <label>Notes <span class="hint">(optional, shown on the invoice)</span></label>
+      <input type="text" name="notes">
+    </div>
+
+    <button type="submit" class="btn btn-primary">Create Invoice</button>
+  </form>
+</div>
+
+<script>
+  document.getElementById('addItemBtn').addEventListener('click', () => {
+    const wrap = document.getElementById('itemsWrap');
+    const row = document.createElement('div');
+    row.className = 'item-row';
+    row.innerHTML = `
+      <input type="text" name="item_description" placeholder="Description">
+      <input type="number" name="item_quantity" placeholder="Qty" value="1" min="0" step="0.01">
+      <input type="number" name="item_price" placeholder="Unit Price" value="0" min="0" step="0.01">
+      <button type="button" class="remove-item" aria-label="Remove item">×</button>
+    `;
+    wrap.appendChild(row);
+    row.querySelector('.remove-item').addEventListener('click', () => row.remove());
+  });
+</script>
+{% endblock %}

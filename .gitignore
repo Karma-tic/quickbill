@@ -1,0 +1,6 @@
+.env
+quickbill.db
+generated_invoices/*.pdf
+__pycache__/
+*.pyc
+.DS_Store

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Create your account — QuickBill{% endblock %}
+{% block auth_content %}
+<div class="auth-wrap">
+  <div class="auth-card">
+    <div class="auth-brand"><span class="brand-mark"></span> QuickBill</div>
+    <h1>Create your account</h1>
+    <p class="auth-sub">Start sending professional invoices in minutes.</p>
+    <form method="POST">
+      <label>Business Name</label>
+      <input type="text" name="business_name" placeholder="e.g. Sharma Traders" required autofocus>
+      <label>Email</label>
+      <input type="email" name="email" required>
+      <label>Password</label>
+      <input type="password" name="password" minlength="8" required>
+      <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+    </form>
+    <p class="auth-switch">Already have an account? <a href="{{ url_for('login') }}">Log in</a></p>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — QuickBill{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Dashboard</h1>
+  <p>Here's how {{ current_user.business_name }} is doing.</p>
+</div>
+
+<div class="stat-grid">
+  <div class="stat-card">
+    <span class="stat-label">Revenue This Month</span>
+    <span class="stat-value">{{ current_user.currency_symbol }} {{ revenue_this_month|money }}</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-label">Outstanding (Unpaid)</span>
+    <span class="stat-value stat-warn">{{ current_user.currency_symbol }} {{ outstanding|money }}</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-label">Total Customers</span>
+    <span class="stat-value">{{ total_customers }}</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-label">Total Invoices</span>
+    <span class="stat-value">{{ total_invoices }}</span>
+  </div>
+</div>
+
+<div class="section-row">
+  <h2>Recent Invoices</h2>
+  <a href="{{ url_for('invoice_new') }}" class="btn btn-primary">+ New Invoice</a>
+</div>
+
+<div class="card">
+  {% if invoices %}
+  <table class="data-table">
+    <thead><tr><th>Invoice</th><th>Customer</th><th>Amount</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+      {% for inv in invoices %}
+      <tr>
+        <td>{{ inv.invoice_number }}</td>
+        <td>{{ inv.customer.name }}</td>
+        <td>{{ current_user.currency_symbol }} {{ inv.total|money }}</td>
+        <td><span class="badge badge-{{ inv.status }}">{{ inv.status }}</span></td>
+        <td><a href="{{ url_for('invoice_view', invoice_id=inv.id) }}">View →</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty-state">
+    <p>No invoices yet.</p>
+    <a href="{{ url_for('invoice_new') }}" class="btn btn-primary">Create your first invoice</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

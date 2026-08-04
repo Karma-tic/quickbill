@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}{{ invoice.invoice_number }} — QuickBill{% endblock %}
+{% block content %}
+<div class="section-row">
+  <div class="page-head" style="margin-bottom:0;">
+    <h1>{{ invoice.invoice_number }}</h1>
+    <p>Billed to {{ invoice.customer.name }} · <span class="badge badge-{{ invoice.status }}">{{ invoice.status }}</span></p>
+  </div>
+  <div class="btn-group">
+    <a href="{{ url_for('invoice_pdf', invoice_id=invoice.id) }}" class="btn btn-ghost">Download PDF</a>
+    {% if invoice.status != 'paid' %}
+    <form method="POST" action="{{ url_for('invoice_send', invoice_id=invoice.id) }}">
+      <button type="submit" class="btn btn-primary">
+        {% if invoice.customer.email %}Send by Email{% else %}Mark as Sent{% endif %}
+      </button>
+    </form>
+    {% endif %}
+  </div>
+</div>
+
+<div class="card">
+  <table class="data-table">
+    <thead><tr><th>Description</th><th>Qty</th><th>Unit Price</th><th>Amount</th></tr></thead>
+    <tbody>
+      {% for item in invoice.items %}
+      <tr>
+        <td>{{ item.description }}</td>
+        <td>{{ item.quantity }}</td>
+        <td>{{ invoice.owner.currency_symbol }} {{ item.unit_price|money }}</td>
+        <td>{{ invoice.owner.currency_symbol }} {{ item.line_total|money }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <div class="totals-block">
+    <div class="totals-row"><span>Subtotal</span><span>{{ invoice.owner.currency_symbol }} {{ invoice.subtotal|money }}</span></div>
+    <div class="totals-row"><span>Tax ({{ invoice.tax_percent }}%)</span><span>{{ invoice.owner.currency_symbol }} {{ invoice.tax_amount|money }}</span></div>
+    <div class="totals-row totals-final"><span>Total</span><span>{{ invoice.owner.currency_symbol }} {{ invoice.total|money }}</span></div>
+  </div>
+</div>
+
+<div class="card" style="margin-top:20px;">
+  <h3 style="margin-bottom:14px;">Customer Details</h3>
+  <p>{{ invoice.customer.name }}<br>
+  {% if invoice.customer.phone %}{{ invoice.customer.phone }}<br>{% endif %}
+  {% if invoice.customer.email %}{{ invoice.customer.email }}<br>{% endif %}
+  {{ invoice.customer.address or "" }}</p>
+</div>
+
+{% if invoice.status != 'paid' %}
+<form method="POST" action="{{ url_for('invoice_mark_paid', invoice_id=invoice.id) }}" style="margin-top:20px;">
+  <button type="submit" class="btn btn-ghost">Mark as Paid</button>
+</form>
+{% endif %}
+{% endblock %}

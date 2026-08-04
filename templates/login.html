@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Log in — QuickBill{% endblock %}
+{% block auth_content %}
+<div class="auth-wrap">
+  <div class="auth-card">
+    <div class="auth-brand"><span class="brand-mark"></span> QuickBill</div>
+    <h1>Welcome back</h1>
+    <p class="auth-sub">Log in to manage invoices for your business.</p>
+    <form method="POST">
+      <label>Email</label>
+      <input type="email" name="email" required autofocus>
+      <label>Password</label>
+      <input type="password" name="password" required>
+      <button type="submit" class="btn btn-primary btn-block">Log In</button>
+    </form>
+    <p class="auth-switch">New here? <a href="{{ url_for('register') }}">Create an account</a></p>
+  </div>
+</div>
+{% endblock %}
